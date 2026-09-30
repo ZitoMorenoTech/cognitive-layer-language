@@ -50,14 +50,37 @@ be re-benchmarked per model generation to remain an honest,
 current claim. A claim validated on one generation is a historical
 fact, not a present guarantee.
 
-### 3.4 Natural-mode resolution capability (New in v2.0)
+### 3.4 Natural-mode resolution capability (measured, Log 008)
+
 The `***Global***` container's **natural mode** (free text resolved to `Var:`
-lines) is performed by the **executing model** in the same call. Its reliability
-therefore tracks model capability directly. Empirically, extraction is stable at
-Sonnet-class and above and degrades below the Haiku→Sonnet boundary, where it may
-fail silently. For models below that floor, or for reproducibility-critical CoS,
-authors should use **formal mode** (explicit `Var:` lines). V8 (all `$` references
-resolve) is the safety net that catches a failed extraction.
+lines) is performed by the **executing model** in the same call. Log 008
+measured this across three frontier tiers (135 runs, 15 inputs, 5 complexity
+levels) and the result corrects an earlier assumption:
+
+- **Value extraction does not track model tier.** All three tiers scored 100%
+  on the value axis. A smaller model maps concepts to values as reliably as a
+  larger one.
+- **Silent failure was 0%** across all tiers. No run produced syntactically
+  valid declarations carrying a wrong value. V8 remains a sound safety net, but
+  this specific risk did not materialise in measurement.
+- **What degrades is naming-convention compliance**, not comprehension:
+  smaller tiers exceeded the 2–12 character limit for variable names, while the
+  values themselves were correct. This is a pipeline concern (name
+  normalisation), not a reason to select a larger model.
+- **One genuine capability limit was found:** on the smallest tier, separating
+  a value from surrounding narrative prose (67% where larger tiers scored
+  100%). Where a Global block is embedded in extended prose rather than stated
+  directly, prefer a larger model or review the resolved output.
+
+**Prefer formal mode for reproducibility and auditability** — an explicit
+`Var:` line is a fixed artefact that does not depend on a resolution step at
+all. That is the reason to choose it; not a deficiency in natural-mode
+extraction.
+
+**Scope of this result.** Measured on one vendor's tiers, in Spanish, on the
+container alone. The frontier is used as a forward-looking proxy for the field,
+but cross-provider confirmation — including at least one open-weight model — is
+required before any portability claim.
 
 ## 4. Required Practices
 

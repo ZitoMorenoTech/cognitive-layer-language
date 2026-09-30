@@ -78,10 +78,22 @@ El umbral minimo de ARR es 20%.
 verifies that every `$VarName` reference resolves — this is the safety net that
 catches an incomplete or failed natural-mode extraction.
 
-**Capability floor (informative).** Natural-mode resolution quality tracks the
-executing model. Below a threshold (empirically near the Haiku→Sonnet boundary),
-extraction may fail silently. For models below the floor, or for reproducibility-
-critical CoS, use formal mode. See doc 05.
+**Mode selection (measured, Log 008).** Natural-mode extraction of *values* was
+equivalent across all model tiers measured (100% correct, 0% silent failure), so
+extraction accuracy is not the criterion for choosing between modes.
+
+- **Formal mode** is preferred for reproducibility and auditability: the `Var:`
+  lines are fixed in the artefact and require no resolution step, so the CoS
+  behaves identically regardless of which model executes it.
+- **Natural mode** is the on-ramp for authors who do not write CLL. It is
+  reliable for values stated directly. Where values are embedded in extended
+  narrative prose, smaller models may over-extract (creating variables for
+  context that is not a value); prefer a larger model or review the result.
+
+Independently of mode, variable names emitted by a model may exceed the 2–12
+character convention. This affects readability, not the value carried, and is
+addressed by normalisation in the resolution step rather than by model choice.
+See doc 05 §3.4.
 
 ## 3. Reference
 

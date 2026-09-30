@@ -214,10 +214,11 @@ sharing one syntax.
 compress in Compact Mode (no shorthand), exactly like `Format:Literal`. `Var:`
 line keys never compress. Natural-mode text is mode-agnostic.
 
-**Capability floor (informative).** Natural mode depends on the executing
-model's extraction quality. Below a capability threshold (empirically around
-the Haiku→Sonnet boundary), extraction may fail silently; V8 is the safety net,
-and formal mode is the fallback. Full guidance in the Compiler spec and doc 05.
+**Mode selection (informative).** Natural-mode bodies are resolved by the
+executing model before the modules run. Log 008 measured value extraction as
+equivalent across model tiers (100%, 0% silent failure); formal mode is
+preferred for reproducibility rather than for extraction accuracy. Full
+guidance in doc 09 §2a and doc 05 §3.4.
 
 Formal example:
 
