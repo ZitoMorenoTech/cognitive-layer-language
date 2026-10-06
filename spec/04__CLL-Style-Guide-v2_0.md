@@ -171,5 +171,70 @@ Out: Nat
 - Works identically in Standard and Compact modes; the payload is mode-agnostic.
 - `***Literal***` and `***Global***` are sibling containers; never nest one in the other.
 
+## 12. Authoring the Source Rules
+
+Most CoS begin as natural-language rules that the compiler turns into CLL
+blocks. The wording of those rules determines the quality of the compiled CoS
+as much as the CLL conventions do. Two findings govern it.
+
+### 12.1 State rules positively
+
+Write what the output **must** do, not what it must avoid. A prohibition
+expressed as a negation ("do not add units") invites the compiler to carry the
+negation into the parameter *name*, producing a double negative that reverses
+the rule — `NoUnits:FALSE` reads as "units are allowed".
+
+| Instead of | Write |
+|---|---|
+| "No uses información externa" | "Toda afirmación proviene del texto de entrada" |
+| "No agregues criterios extra" | "Aplica los tres criterios listados" |
+| "No excedas 2 oraciones" | "El límite es de 2 oraciones por criterio" |
+| "No se permite X" | "X está prohibido" |
+
+The compiler is instructed to normalise polarity (naming the parameter for the
+capability, never for its prohibition), but a positively stated source rule
+removes the ambiguity at origin rather than relying on that normalisation.
+
+### 12.2 A redundant rule is not neutral
+
+The shortest rule set that covers the requirement outperforms a longer one that
+restates parts of it. This extends an earlier finding — a short precise CoS
+beats a long complete one (Log 005) — with a mechanism: **a redundant rule does
+not merely waste space, it can induce structure that was never requested.**
+
+Observed directly: the same task, model and input compiled from two rule sets.
+The longer set separated "apply the three listed criteria" from "use exactly
+those three and no others". The compiler read the second as a distinct
+requirement and the output grew an entire unrequested section — a per-criterion
+analysis alongside the per-provider sections — and the final recommendation
+named three options where the rule asked for one. The shorter set, covering the
+same requirement in one rule, produced output conforming on every axis.
+
+Practical consequences:
+
+- Write one rule per requirement. If two rules could be read as describing the
+  same constraint from different angles, keep the one that states it directly.
+- Do not restate a constraint that is already implied. "Apply the three listed
+  criteria" already excludes a fourth; saying so again creates a second
+  obligation the model must find something to do with.
+- Omit constraints the model satisfies unprompted. Section order following
+  input order, for instance, needs no rule.
+- Add a rule when a run actually violates something, not in anticipation.
+
+The balance is specific, not general: enough constraint that the ambiguous
+parts are fixed, little enough that nothing invites invention. Finding it
+requires knowing the cost of each extra rule, which is why rule-writing
+competence is the real learning curve of CLL — the syntax is handled by the
+compiler, the judgement is not.
+
+### 12.3 Where each rule belongs
+
+- A **value** reused across modules goes in the `***Global***` container, in
+  either authoring mode (doc 09).
+- A **constraint on behaviour** goes in its own rule, which compiles to a
+  Declarative block. Use wording that implies enforcement ("X está prohibido",
+  "toda afirmación proviene de…") so the compiler selects `Enforce` rather than
+  `Validate`: the first governs the generation, the second only reports on it.
+
 ---
 *End of CLL Style Guide v2.0*
