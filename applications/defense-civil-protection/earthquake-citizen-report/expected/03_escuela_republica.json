@@ -1,0 +1,25 @@
+{
+  "date_and_time": "This morning at 6:05",
+  "location": "Pasaje Los Pinos",
+  "situation": null,
+  "hazards": null,
+  "help_needed": "Check the aunt's house in El Mirador and the area near the church.",
+  "trapped_people": null,
+  "missing_persons": [
+    {
+      "name": "Rosa Elena Díaz",
+      "description": "About 70, short, with gray hair, wearing a blue robe.",
+      "last_seen": "At home on Pasaje Los Pinos when the earthquake hit.",
+      "source": "Told by someone else"
+    },
+    {
+      "name": "Matías",
+      "description": "About 10 years old.",
+      "last_seen": "Playing outside near the bakery at 5:50.",
+      "source": "Seen by reporter"
+    }
+  ],
+  "unverified_info": "The reporter thinks Rosa went to the aunt's house in El Mirador. Someone at the shelter said they saw an older lady in a blue robe near the church.",
+  "reporter_contact": null,
+  "notes": "The reporter is writing from the shelter at the Escuela República school."
+}

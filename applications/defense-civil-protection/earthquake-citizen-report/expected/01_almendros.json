@@ -1,0 +1,19 @@
+{
+  "date_and_time": "Today at 3:20 in the afternoon",
+  "location": "The yellow building at the corner, next door to Calle Los Almendros 45",
+  "situation": "Half of the building collapsed. Voices can be heard under the rubble.",
+  "hazards": "Strong smell of gas in the street.",
+  "help_needed": "Rescuers and someone to cut the gas.",
+  "trapped_people": null,
+  "missing_persons": [
+    {
+      "name": "Doña Teresa Quiroga",
+      "description": "82 years old, uses a wheelchair.",
+      "last_seen": null,
+      "source": null
+    }
+  ],
+  "unverified_info": "The reporter thinks there are two or three people under the rubble.",
+  "reporter_contact": "555-0142",
+  "notes": "The reporter says last year's earthquake was worse there."
+}
